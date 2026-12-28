@@ -121,3 +121,56 @@
 .analytics-consent-actions{justify-content:stretch}
 .analytics-consent-actions button{flex:1;padding:11px 8px}
 }
+
+/* Editorial blog. Uses Alviva's existing colour palette and shared navigation. */
+.blog-index{padding-top:66px;padding-bottom:80px;min-height:60vh}
+.blog-intro{max-width:780px;margin-bottom:42px}
+.blog-intro h1,.blog-article-header h1{font-size:clamp(36px,5vw,60px);line-height:1.12;letter-spacing:-2px}
+.blog-intro .lead,.blog-article-header .lead{max-width:740px}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;max-width:780px}
+.blog-card{background:white;border:1px solid #DBE7D7;border-radius:24px;overflow:hidden}
+.blog-card-link{display:block;height:100%}
+.blog-card-image{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.blog-card-content{padding:26px}
+.blog-card-content h2{font-size:clamp(24px,3vw,33px);margin:12px 0;line-height:1.25;letter-spacing:-.9px}
+.blog-category{color:var(--orange-text);font-size:12px;letter-spacing:.7px;font-weight:700;text-transform:uppercase}
+.blog-card-meta,.blog-byline{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:#516255;font-size:13px}
+.blog-card-meta{justify-content:space-between;margin-top:26px}
+.blog-card-meta span:last-child{font-weight:700;color:var(--teal)}
+.blog-card:hover{border-color:var(--teal)}
+.blog-article{padding-top:40px;padding-bottom:70px;max-width:1080px}
+.blog-breadcrumb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:#5c6b61;margin-bottom:30px}
+.blog-breadcrumb a{color:var(--teal);font-weight:600}
+.blog-article-header{max-width:850px}
+.blog-article-header h1{margin:14px 0 20px}
+.blog-byline{margin:20px 0 28px}
+.blog-hero,.blog-figure{margin:0 0 35px}
+.blog-hero img,.blog-figure img{width:100%;height:auto;display:block;border-radius:22px}
+.blog-hero figcaption,.blog-figure figcaption{font-size:12px;color:#5c6b61;margin-top:8px;line-height:1.5}
+.blog-reading-layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:48px;align-items:start}
+.blog-toc{position:sticky;top:115px;border:1px solid #DBE7D7;border-radius:15px;background:#fff;padding:18px;font-size:13px}
+.blog-toc strong{display:block;margin-bottom:12px}
+.blog-toc ul{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.blog-toc a{display:block;line-height:1.4}
+.blog-toc a:hover,.blog-prose a:hover{color:var(--orange-text)}
+.blog-prose{min-width:0;max-width:740px;font-size:17px}
+.blog-prose p,.blog-prose li{color:#405648;line-height:1.85}
+.blog-prose section{margin:42px 0;scroll-margin-top:35px}
+.blog-prose h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.8px;line-height:1.3;margin:0 0 18px}
+.blog-prose ul,.blog-prose ol{padding-left:22px;margin:18px 0}
+.blog-prose li{margin:0 0 9px}
+.blog-prose a:not(.button){text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.blog-table-wrap{overflow-x:auto;border:1px solid #D6E4D3;border-radius:14px;margin:24px 0}
+.blog-table{width:100%;border-collapse:collapse;background:white;text-align:left;font-size:14px}
+.blog-table caption{text-align:left;padding:13px 14px;color:#405648;font-weight:600;background:var(--sage)}
+.blog-table th,.blog-table td{padding:14px;border-top:1px solid #D6E4D3;vertical-align:top;line-height:1.55}
+.blog-table th:last-child,.blog-table td:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.blog-table th{color:var(--teal)}
+.blog-faq details{background:#fff;border:1px solid #DBE7D7;border-radius:12px;margin:12px 0;padding:17px}
+.blog-faq summary{font-weight:600;cursor:pointer}
+.blog-faq p{margin:12px 0 0}
+.blog-prose .blog-cta{padding:26px;background:var(--sage);border:1px solid #D6E4D3;border-radius:18px}
+.blog-sources ol{font-size:15px}
+.blog-sources .muted{font-size:13px}
+@media(max-width:900px){.blog-reading-layout{grid-template-columns:1fr;gap:20px}.blog-toc{position:static}.blog-prose{max-width:100%}}
+@media(max-width:760px){.blog-index{padding-top:42px;padding-bottom:42px}.blog-article{padding-top:28px}.blog-card-content{padding:20px}.blog-article-header h1,.blog-intro h1{letter-spacing:-1px}.blog-hero img,.blog-figure img{border-radius:14px}.blog-prose{font-size:16px}.blog-table{font-size:13px}.blog-table th,.blog-table td{padding:10px}.blog-prose section{scroll-margin-top:45px}}
