@@ -69,7 +69,7 @@ export default async function BlogArticle({ params }: Props) {
           <span className="blog-category">{post.category}</span>
           <h1>{post.title}</h1>
           <p className="lead">{post.description}</p>
-          <div className="blog-byline"><span>By Alviva (AI-assisted)</span><time dateTime={post.date}>{post.dateLabel}</time><span>{post.readTime}</span></div>
+          <div className="blog-byline"><span>By Alviva</span><time dateTime={post.date}>{post.dateLabel}</time><span>{post.readTime}</span></div>
         </header>
         <figure className="blog-hero">
           <Image src={post.image.src} alt={post.image.alt} width={post.image.width} height={post.image.height} sizes="(max-width: 760px) 100vw, 1000px" preload />
@@ -93,7 +93,7 @@ export default async function BlogArticle({ params }: Props) {
               </section>
             ))}
             <section className="blog-cta"><h2>Explore Alviva&apos;s food diary.</h2><p>Alviva is in testing. Request early access and launch updates for photo-based food logging.</p><Link href="/#early-access" className="button">Get early access ↗</Link></section>
-            <section className="blog-sources"><h2>Sources</h2><ol>{post.sources.map(source => <li key={source.href}><a href={source.href}>{source.title}</a></li>)}</ol><p className="muted">This AI-assisted article draws on the published sources above and has not been reviewed by a registered dietitian. It provides general food information, not a prescribed intake or medical advice. Published examples are not recommended portions.</p></section>
+            <section className="blog-sources"><h2>Sources</h2><ol>{post.sources.map(source => <li key={source.href}><a href={source.href}>{source.title}</a></li>)}</ol><p className="muted">This article draws on the published sources above and has not been reviewed by a registered dietitian. It provides general food information, not a prescribed intake or medical advice. Published examples are not recommended portions.</p></section>
             <section><h2>More food nutrition guides</h2><ul>{posts.filter(related => related.slug !== post.slug).map(related => <li key={related.slug}><Link href={"/blog/" + related.slug}>{related.title}</Link></li>)}</ul></section>
             <Link className="text-link" href="/blog">← All articles</Link>
           </div>
