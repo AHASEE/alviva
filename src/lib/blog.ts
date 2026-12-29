@@ -3,6 +3,7 @@ export type BlogSection = {
   heading: string;
   paragraphs?: string[];
   points?: { label: string; text: string }[];
+  table?: { caption: string; rows: { label: string; href: string; amount: string; energy: string }[] };
   image?: { src: string; alt: string; width: number; height: number; caption: string };
 };
 
@@ -14,7 +15,7 @@ export type BlogPost = {
   date: string;
   dateLabel: string;
   readTime: string;
-  image: { src: string; alt: string; width: number; height: number };
+  image: { src: string; alt: string; width: number; height: number; caption?: string };
   intro: string[];
   sections: BlogSection[];
   sources: { title: string; href: string }[];
@@ -23,6 +24,169 @@ export type BlogPost = {
 export const SITE_URL = "https://alviva.app";
 
 export const posts: BlogPost[] = [
+  {
+    "slug": "croissant-calories",
+    "title": "Croissant Calories: Butter, Chocolate & Almond Nutrition",
+    "description": "How many calories are in a croissant? Compare plain butter, chocolate and almond croissants from US and UK nutrition labels, and learn why size and fillings matter.",
+    "category": "Food & Nutrition",
+    "date": "2026-12-29",
+    "dateLabel": "December 29, 2026",
+    "readTime": "6 min read",
+    "image": {
+      "src": "/images/blog/croissant-hero.webp",
+      "alt": "Golden plain butter croissant on a ceramic plate beside coffee",
+      "width": 1440,
+      "height": 810,
+      "caption": "AI-generated illustration of a plain butter croissant; not a measured serving."
+    },
+    "intro": [
+      "A croissant is a familiar sight in French bakeries, American coffee shops and British cafés. The golden crust and soft, layered centre come from laminated pastry dough, usually made with flour and butter. Its nutrition depends on the particular recipe, weight and filling.",
+      "For a quick answer, Starbucks in the US lists 250 calories for its butter croissant, while Tesco Finest in the UK lists 253 kcal for a 61 g croissant. Other products have different values. These are real published examples, not a single calorie value that applies to every pastry."
+    ],
+    "sections": [
+      {
+        "id": "serving-examples",
+        "heading": "How many calories are in one croissant?",
+        "paragraphs": [
+          "The nutrition labels below show why it is useful to distinguish a plain croissant from one filled with chocolate or almonds. Each number is for the declared serving of that specific product; these pastries differ in weight, recipe and ingredients.",
+          "The figures reflect the published labels at the time of writing. Bakery recipes and menu items may change, so the current product information is the best reference."
+        ],
+        "table": {
+          "caption": "Published US and UK croissant nutrition examples",
+          "rows": [
+            {
+              "label": "Starbucks butter croissant (US)",
+              "href": "https://www.starbucks.com/menu/product/1033/single",
+              "amount": "One pastry",
+              "energy": "250 kcal"
+            },
+            {
+              "label": "Tesco Finest all butter croissant (UK)",
+              "href": "https://www.tesco.com/shop/en-GB/products/257005808",
+              "amount": "One 61 g pastry",
+              "energy": "253 kcal"
+            },
+            {
+              "label": "Starbucks chocolate croissant (US)",
+              "href": "https://www.starbucks.com/menu/product/1028/single",
+              "amount": "One pastry",
+              "energy": "300 kcal"
+            },
+            {
+              "label": "Pret chocolate croissant (UK)",
+              "href": "https://www.pret.co.uk/en-GB/pret-delivers/products/UK005671/chocolate-croissant",
+              "amount": "One serving",
+              "energy": "350 kcal"
+            },
+            {
+              "label": "Pret almond croissant (UK)",
+              "href": "https://www.pret.co.uk/en-GB/products/UK005667/almond-croissant",
+              "amount": "One serving",
+              "energy": "382 kcal"
+            }
+          ]
+        }
+      },
+      {
+        "id": "types",
+        "heading": "Butter vs chocolate vs almond croissant",
+        "image": {
+          "src": "/images/blog/croissant-types.webp",
+          "alt": "Plain butter, chocolate-filled and almond-topped croissants arranged side by side",
+          "width": 1200,
+          "height": 675,
+          "caption": "Three common pastry styles; the pictured pastries are not the branded examples in the table."
+        },
+        "paragraphs": [
+          "A plain butter croissant gets its character from the dough and layers of butter. Chocolate pastries, often called pain au chocolat in France, include chocolate inside laminated pastry; the name and shape vary by bakery. Almond croissants may contain almond paste or cream, sugar and sliced almonds.",
+          "The filling changes the nutrient composition, but it is not possible to rank every pastry simply by its type. A larger plain croissant may contain more energy than a smaller filled pastry. The published examples above are useful comparisons, not standardised samples."
+        ]
+      },
+      {
+        "id": "nutrition",
+        "heading": "Croissant nutrition: carbs, fat and protein",
+        "image": {
+          "src": "/images/blog/croissant-ingredients.webp",
+          "alt": "Cut croissant showing flaky layers beside flour, butter and baking ingredients",
+          "width": 1200,
+          "height": 675,
+          "caption": "Laminated dough creates the characteristic airy layers."
+        },
+        "paragraphs": [
+          "Wheat flour contributes carbohydrates, and butter contributes fat. Croissants also contain some protein from flour and other ingredients. Added chocolate or almond filling changes the composition.",
+          "For instance, the Tesco Finest 61 g plain croissant declares 26.8 g carbohydrate, 13.6 g fat and 4.9 g protein. Its label lists 8.4 g saturates, 5.4 g sugars and 1.7 g fibre. These numbers represent that product, rather than every homemade or bakery croissant.",
+          "Ingredients and allergens vary too. Typical butter croissants contain wheat and milk; some recipes also contain eggs, and almond varieties contain tree nuts. Check the current ingredient and allergen information of the exact item."
+        ]
+      },
+      {
+        "id": "size",
+        "heading": "Croissant calories per 100 grams and different sizes",
+        "paragraphs": [
+          "Croissants sold as mini, regular or large do not have universal weights. A per-100-gram declaration allows comparison between products without relying on the names of their sizes. Tesco Finest lists 415 kcal per 100 g for its all butter croissant, as well as 253 kcal for a 61 g pastry.",
+          "A café pastry, a frozen ready-to-bake product and a homemade croissant can have different weights, moisture levels and ingredients. For packaged products, pay attention to whether the nutrition label refers to the food as sold or after baking. A serving on the packaging is a reference quantity, not a recommendation."
+        ]
+      },
+      {
+        "id": "photo-estimates",
+        "heading": "Can you identify a croissant from a food photo?",
+        "image": {
+          "src": "/images/blog/croissant-photo-logging.webp",
+          "alt": "A smartphone camera pointed at a croissant on a café table",
+          "width": 1200,
+          "height": 675,
+          "caption": "Concept illustration of photographing a pastry, not an Alviva app screenshot."
+        },
+        "paragraphs": [
+          "A food photo can help identify visible features such as the croissant's shape, crust and almond topping. It cannot reliably reveal how much butter is in the dough, the weight of the pastry or the amount of filling hidden inside. Lighting, scale and camera angle also affect photo-based estimates.",
+          "Alviva is developing a photo-based food diary that helps people identify foods, review estimates and record meals. It is currently in testing. When a manufacturer's nutrition label is available, that product-specific information is more informative than a generic photo estimate."
+        ]
+      },
+      {
+        "id": "faq",
+        "heading": "Frequently asked questions",
+        "points": [
+          {
+            "label": "How many calories are in a plain croissant?",
+            "text": "Published examples include Starbucks US butter croissant at 250 kcal and Tesco Finest at 253 kcal per 61 g pastry. The recipe and quantity determine the value."
+          },
+          {
+            "label": "Are all chocolate croissants the same?",
+            "text": "No. Starbucks US lists 300 kcal per chocolate croissant, while Pret UK lists 350 kcal per serving. Their formulations and serving quantities may differ."
+          },
+          {
+            "label": "Does an almond croissant contain protein?",
+            "text": "Yes. Pret UK lists 7.8 g protein per serving of its almond croissant. This is specific to that product."
+          },
+          {
+            "label": "Can a photo determine exact croissant calories?",
+            "text": "No. A food photo is an estimate, not a measurement of ingredients or weight. Use product-specific information where available."
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Starbucks US — Butter Croissant",
+        "href": "https://www.starbucks.com/menu/product/1033/single"
+      },
+      {
+        "title": "Tesco UK — Finest All Butter Croissants",
+        "href": "https://www.tesco.com/shop/en-GB/products/257005808"
+      },
+      {
+        "title": "Starbucks US — Chocolate Croissant",
+        "href": "https://www.starbucks.com/menu/product/1028/single"
+      },
+      {
+        "title": "Pret UK — Chocolate Croissant",
+        "href": "https://www.pret.co.uk/en-GB/pret-delivers/products/UK005671/chocolate-croissant"
+      },
+      {
+        "title": "Pret UK — Almond Croissant",
+        "href": "https://www.pret.co.uk/en-GB/products/UK005667/almond-croissant"
+      }
+    ]
+  },
   {
     slug: "chicken-biryani-calories",
     title: "Chicken Biryani Calories: Portions & Nutrition Explained",
