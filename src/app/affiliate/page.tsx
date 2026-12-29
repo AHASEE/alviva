@@ -43,8 +43,11 @@ export default function Affiliate() {
         <p className="partner-hero-note">Free to apply. Final written terms, approval and program launch required.</p>
       </div>
       <figure className="partner-hero-figure">
-        <div className="partner-hero-photo"><Image src="/images/affiliate/photographing-food.webp" alt="Hands holding a smartphone above a restaurant appetizer" width={810} height={1080} sizes="(max-width: 760px) 100vw, 45vw" preload /></div>
-        <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Photographing_food.jpg">FranHogan</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized, WebP, displayed cropped. Not an Alviva endorsement.</figcaption>
+        <div className="partner-hero-stage">
+          <div className="partner-hero-photo"><Image src="/images/affiliate/photographing-food.webp" alt="Hands holding a smartphone above a restaurant appetizer" width={810} height={1080} sizes="(max-width: 760px) 65vw, 30vw" preload /></div>
+          <div className="partner-hero-phone"><div className="partner-phone-frame"><Image src="/images/affiliate/food-scan-testing.webp" alt="Actual early Alviva test build food scan screen in a three-dimensional phone frame" width={738} height={1600} sizes="(max-width: 760px) 36vw, 200px"/></div></div>
+        </div>
+        <figcaption>Actual September 2026 app testing screen. Photo: <a href="https://commons.wikimedia.org/wiki/File:Photographing_food.jpg">FranHogan</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized, WebP, displayed cropped. Not an Alviva endorsement.</figcaption>
       </figure>
     </section>
     <div className="partner-strip"><div className="wrap partner-strip-inner">
