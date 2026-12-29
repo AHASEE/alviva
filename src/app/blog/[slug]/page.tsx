@@ -69,7 +69,7 @@ export default async function BlogArticle({ params }: Props) {
         </header>
         <figure className="blog-hero">
           <Image src={post.image.src} alt={post.image.alt} width={post.image.width} height={post.image.height} sizes="(max-width: 760px) 100vw, 1000px" preload />
-          <figcaption>AI-generated illustration of chicken biryani; not a measured serving.</figcaption>
+          <figcaption>{post.image.caption ?? "AI-generated illustration of chicken biryani; not a measured serving."}</figcaption>
         </figure>
         <div className="blog-reading-layout">
           <aside className="blog-toc" aria-label="Article contents">
@@ -83,12 +83,14 @@ export default async function BlogArticle({ params }: Props) {
                 <h2>{section.heading}</h2>
                 {section.paragraphs?.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
                 {post.slug === "chicken-biryani-calories" && section.id === "serving-examples" && <BiryaniTable/>}
+                {section.table && <div className="blog-table-wrap"><table className="blog-table"><caption>{section.table.caption}</caption><thead><tr><th scope="col">Source</th><th scope="col">Declared amount</th><th scope="col">Energy</th></tr></thead><tbody>{section.table.rows.map(row => <tr key={row.href}><td><a href={row.href}>{row.label}</a></td><td>{row.amount}</td><td>{row.energy}</td></tr>)}</tbody></table></div>}
                 {section.image && <figure className="blog-figure"><Image src={section.image.src} alt={section.image.alt} width={section.image.width} height={section.image.height} sizes="(max-width: 760px) 100vw, 740px"/><figcaption>{section.image.caption} (AI-generated illustration.)</figcaption></figure>}
                 {section.points && (section.id === "faq" ? <div className="blog-faq">{section.points.map(point => <details key={point.label}><summary>{point.label}</summary><p>{point.text}</p></details>)}</div> : <ul>{section.points.map(point => <li key={point.label}><strong>{point.label}:</strong> {point.text}</li>)}</ul>)}
               </section>
             ))}
             <section className="blog-cta"><h2>Explore Alviva&apos;s food diary.</h2><p>Alviva is in testing. Request early access and launch updates for photo-based food logging.</p><Link href="/#early-access" className="button">Get early access ↗</Link></section>
             <section className="blog-sources"><h2>Sources</h2><ol>{post.sources.map(source => <li key={source.href}><a href={source.href}>{source.title}</a></li>)}</ol><p className="muted">This article provides general food information, not a prescribed intake or medical advice. Published examples are not recommended portions.</p></section>
+            <section><h2>More food nutrition guides</h2><ul>{posts.filter(related => related.slug !== post.slug).map(related => <li key={related.slug}><Link href={"/blog/" + related.slug}>{related.title}</Link></li>)}</ul></section>
             <Link className="text-link" href="/blog">← All articles</Link>
           </div>
         </div>
