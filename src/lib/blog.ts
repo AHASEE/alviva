@@ -238,7 +238,7 @@ export const posts: BlogPost[] = [
     dateLabel: "December 28, 2026",
     dateModified: "2026-12-29",
     readTime: "5 min read",
-    image: {"src": "/images/blog/photographs/biryani-restaurant-hero.webp", "alt": "Close-up of Hyderabadi chicken biryani with golden basmati rice and pieces of chicken on a white plate", "width": 1440, "height": 960, "caption": "Hyderabadi chicken biryani photographed at Deccan Kabab; portion weight and nutrition are not measured.", "credit": {"author": "Garrett Ziegler", "source": "https://commons.wikimedia.org/wiki/File:Hyderabadi_Chicken_Biryani.jpg", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"}},
+    image: {"src":"/images/blog/photographs/biryani-premium-cover.webp","alt":"Restaurant-style chicken biryani in a copper serving bowl with fresh herbs, raita and sauce on a dark table","width":1440,"height":960,"caption":"Restaurant-style chicken biryani with accompaniments; nutrition and serving size are not measured.","credit":{"author":"Karan Mridha","source":"https://www.pexels.com/photo/delicious-chicken-biryani-with-spices-and-sides-32825909/","license":"Pexels License","licenseUrl":"https://www.pexels.com/license/"}},
     intro: [
       "A serving of chicken biryani has no single calorie value. A homemade recipe, a takeaway portion and a packaged tray may have different weights and amounts of rice, chicken and cooking fat.",
       "Published examples range from an NHS Fife recipe containing 267 kcal per serving to a US packaged meal listing 380 kcal and a UK packaged meal listing 525 kcal. These are individual examples, not a universal range or recommended portions."
