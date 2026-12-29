@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Footer from "../../../components/Footer";
-import { findPost, posts, SITE_URL } from "../../../lib/blog";
+import { findPost, posts, SITE_URL, type BlogPhoto } from "../../../lib/blog";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,9 +21,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description: post.description,
     alternates: { canonical: url },
-    openGraph: { title, description: post.description, type: "article", url, siteName: "Alviva", publishedTime: post.date, images: [{ url: image, width: post.image.width, height: post.image.height, alt: post.image.alt }] },
+    openGraph: { title, description: post.description, type: "article", url, siteName: "Alviva", publishedTime: post.date, modifiedTime: post.dateModified, images: [{ url: image, width: post.image.width, height: post.image.height, alt: post.image.alt }] },
     twitter: { card: "summary_large_image", title, description: post.description, images: [image] }
   };
+}
+
+function PhotoCaption({ photo }: { photo: BlogPhoto }) {
+  return <figcaption>{photo.caption} Photo: <a href={photo.credit.source}>{photo.credit.author}</a> · <a href={photo.credit.licenseUrl}>{photo.credit.license}</a> · Resized and converted to WebP.</figcaption>;
 }
 
 function BiryaniTable() {
@@ -47,7 +51,7 @@ export default async function BlogArticle({ params }: Props) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "BlogPosting", headline: post.title, description: post.description, image: SITE_URL + post.image.src, datePublished: post.date, author: { "@type": "Organization", name: "Alviva", url: SITE_URL }, publisher: { "@type": "Organization", name: "Alviva", url: SITE_URL }, mainEntityOfPage: url, inLanguage: "en" },
+      { "@type": "BlogPosting", headline: post.title, description: post.description, image: SITE_URL + post.image.src, datePublished: post.date, dateModified: post.dateModified, author: { "@type": "Organization", name: "Alviva", url: SITE_URL }, publisher: { "@type": "Organization", name: "Alviva", url: SITE_URL }, mainEntityOfPage: url, inLanguage: "en" },
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
         { "@type": "ListItem", position: 2, name: "Blog", item: SITE_URL + "/blog" },
@@ -65,11 +69,11 @@ export default async function BlogArticle({ params }: Props) {
           <span className="blog-category">{post.category}</span>
           <h1>{post.title}</h1>
           <p className="lead">{post.description}</p>
-          <div className="blog-byline"><span>By Alviva</span><time dateTime={post.date}>{post.dateLabel}</time><span>{post.readTime}</span></div>
+          <div className="blog-byline"><span>By Alviva (AI-assisted)</span><time dateTime={post.date}>{post.dateLabel}</time><span>{post.readTime}</span></div>
         </header>
         <figure className="blog-hero">
           <Image src={post.image.src} alt={post.image.alt} width={post.image.width} height={post.image.height} sizes="(max-width: 760px) 100vw, 1000px" preload />
-          <figcaption>{post.image.caption ?? "AI-generated illustration of chicken biryani; not a measured serving."}</figcaption>
+          <PhotoCaption photo={post.image}/>
         </figure>
         <div className="blog-reading-layout">
           <aside className="blog-toc" aria-label="Article contents">
@@ -84,12 +88,12 @@ export default async function BlogArticle({ params }: Props) {
                 {section.paragraphs?.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
                 {post.slug === "chicken-biryani-calories" && section.id === "serving-examples" && <BiryaniTable/>}
                 {section.table && <div className="blog-table-wrap"><table className="blog-table"><caption>{section.table.caption}</caption><thead><tr><th scope="col">Source</th><th scope="col">Declared amount</th><th scope="col">Energy</th></tr></thead><tbody>{section.table.rows.map(row => <tr key={row.href}><td><a href={row.href}>{row.label}</a></td><td>{row.amount}</td><td>{row.energy}</td></tr>)}</tbody></table></div>}
-                {section.image && <figure className="blog-figure"><Image src={section.image.src} alt={section.image.alt} width={section.image.width} height={section.image.height} sizes="(max-width: 760px) 100vw, 740px"/><figcaption>{section.image.caption} (AI-generated illustration.)</figcaption></figure>}
+                {section.image && <figure className="blog-figure"><Image src={section.image.src} alt={section.image.alt} width={section.image.width} height={section.image.height} sizes="(max-width: 760px) 100vw, 740px"/><PhotoCaption photo={section.image}/></figure>}
                 {section.points && (section.id === "faq" ? <div className="blog-faq">{section.points.map(point => <details key={point.label}><summary>{point.label}</summary><p>{point.text}</p></details>)}</div> : <ul>{section.points.map(point => <li key={point.label}><strong>{point.label}:</strong> {point.text}</li>)}</ul>)}
               </section>
             ))}
             <section className="blog-cta"><h2>Explore Alviva&apos;s food diary.</h2><p>Alviva is in testing. Request early access and launch updates for photo-based food logging.</p><Link href="/#early-access" className="button">Get early access ↗</Link></section>
-            <section className="blog-sources"><h2>Sources</h2><ol>{post.sources.map(source => <li key={source.href}><a href={source.href}>{source.title}</a></li>)}</ol><p className="muted">This article provides general food information, not a prescribed intake or medical advice. Published examples are not recommended portions.</p></section>
+            <section className="blog-sources"><h2>Sources</h2><ol>{post.sources.map(source => <li key={source.href}><a href={source.href}>{source.title}</a></li>)}</ol><p className="muted">This AI-assisted article draws on the published sources above and has not been reviewed by a registered dietitian. It provides general food information, not a prescribed intake or medical advice. Published examples are not recommended portions.</p></section>
             <section><h2>More food nutrition guides</h2><ul>{posts.filter(related => related.slug !== post.slug).map(related => <li key={related.slug}><Link href={"/blog/" + related.slug}>{related.title}</Link></li>)}</ul></section>
             <Link className="text-link" href="/blog">← All articles</Link>
           </div>

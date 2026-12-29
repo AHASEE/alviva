@@ -29,6 +29,7 @@ export default function BlogPage() {
             <Link href={"/blog/" + post.slug} className="blog-card-link" aria-label={"Read " + post.title}>
               <Image src={post.image.src} alt={post.image.alt} width={post.image.width} height={post.image.height} className="blog-card-image" sizes="(max-width: 760px) 100vw, 50vw" />
               <div className="blog-card-content">
+                <p className="muted" style={{ fontSize: 12, margin: "0 0 12px" }}>Photo: {post.image.credit.author} · {post.image.credit.license}</p>
                 <span className="blog-category">{post.category}</span>
                 <h2>{post.title}</h2>
                 <p>{post.description}</p>
